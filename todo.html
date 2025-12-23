@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do список - Сайт про моего кота</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/cat-logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/cat-logo.png" alt="Логотип кота" width="50">
+                <span>МурчиКот</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О коте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="habits.html">Привычки</a></li>
+                    <li><a href="todo.html" class="active">To-Do</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="text-align: center;">To-Do список для владельца кота</h1>
+        <p style="text-align: center; margin-bottom: 30px;">Не забывайте заботиться о своем питомце!</p>
+        
+        <div class="todo-app">
+            <div class="todo-header">
+                <h1>Мои задачи</h1>
+                <div id="date"></div>
+            </div>
+            
+            <div class="todo-input-container">
+                <input type="text" id="task-input" placeholder="Добавить новую задачу...">
+                <button id="add-task">Добавить</button>
+            </div>
+            
+            <div class="todo-filters">
+                <button class="filter active" data-filter="all">Все</button>
+                <button class="filter" data-filter="active">Активные</button>
+                <button class="filter" data-filter="completed">Выполненные</button>
+            </div>
+            
+            <div class="todo-list">
+                <ul id="todos-list">
+                    <!-- Задачи будут добавляться сюда -->
+                </ul>
+                
+                <div class="empty-state hidden">
+                    <div class="empty-state-icon">📝</div>
+                    <h3>Список задач пуст</h3>
+                    <p>Добавьте первую задачу, нажав кнопку "Добавить"</p>
+                </div>
+            </div>
+            
+            <div class="todo-footer">
+                <div class="items-count">
+                    Осталось задач: <span id="items-left">0</span>
+                </div>
+                <button id="clear-completed">Удалить выполненные</button>
+            </div>
+        </div>
+        
+        <div class="cat-todo-suggestions">
+            <h3>Примеры задач для владельца кота:</h3>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text">Покормить кота утром</span>
+            </div>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text">Поменять воду в миске</span>
+            </div>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text">Почистить лоток</span>
+            </div>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled checked>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text" style="text-decoration: line-through; color: #999;">Купить корм</span>
+            </div>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text">Поиграть с котом вечером</span>
+            </div>
+            
+            <div class="todo-example">
+                <label class="checkbox-container">
+                    <input type="checkbox" disabled>
+                    <span class="checkmark"></span>
+                </label>
+                <span class="todo-item-text">Записаться к ветеринару</span>
+            </div>
+        </div>
+        
+        <div class="back-link">
+            <a href="index.html" class="btn">← На главную</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Сайт про моего кота. Все права защищены (и мяуканья тоже).</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a> |
+                <a href="about.html">О коте</a> |
+                <a href="gallery.html">Галерея</a> |
+                <a href="habits.html">Привычки</a> |
+                <a href="todo.html">To-Do</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const taskInput = document.getElementById("task-input");
+        const addTaskBtn = document.getElementById("add-task");
+        const todosList = document.getElementById("todos-list");
+        const itemsLeft = document.getElementById("items-left");
+        const clearCompletedBtn = document.getElementById("clear-completed");
+        const emptyState = document.querySelector(".empty-state");
+        const dateElement = document.getElementById("date");
+        const filters = document.querySelectorAll(".filter");
+
+        let todos = JSON.parse(localStorage.getItem('catTodos')) || [];
+        let currentFilter = "all";
+
+        // Добавление задачи
+        addTaskBtn.addEventListener("click", () => {
+          addTodo(taskInput.value);
+        });
+
+        taskInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") addTodo(taskInput.value);
+        });
+
+        clearCompletedBtn.addEventListener("click", clearCompleted);
+
+        function addTodo(text) {
+          if (text.trim() === "") return;
+
+          const todo = {
+            id: Date.now(),
+            text,
+            completed: false,
+          };
+
+          todos.push(todo);
+
+          saveTodos();
+          renderTodos();
+          taskInput.value = "";
+        }
+
+        function saveTodos() {
+          localStorage.setItem('catTodos', JSON.stringify(todos));
+          updateItemsCount();
+          checkEmptyState();
+        }
+
+        function updateItemsCount() {
+          const uncompletedTodos = todos.filter((todo) => !todo.completed);
+          const count = uncompletedTodos.length;
+          itemsLeft.textContent = `${count} ${getRussianWord(count, ['задача', 'задачи', 'задач'])}`;
+        }
+
+        function getRussianWord(number, words) {
+          const cases = [2, 0, 1, 1, 1, 2];
+          return words[(number % 100 > 4 && number % 100 < 20) ? 2 : cases[(number % 10 < 5) ? number % 10 : 5]];
+        }
+
+        function checkEmptyState() {
+          const filteredTodos = filterTodos(currentFilter);
+          if (filteredTodos.length === 0) {
+            emptyState.classList.remove("hidden");
+          } else {
+            emptyState.classList.add("hidden");
+          }
+        }
+
+        function filterTodos(filter) {
+          switch (filter) {
+            case "active":
+              return todos.filter((todo) => !todo.completed);
+            case "completed":
+              return todos.filter((todo) => todo.completed);
+            default:
+              return todos;
+          }
+        }
+
+        function renderTodos() {
+          todosList.innerHTML = "";
+
+          const filteredTodos = filterTodos(currentFilter);
+
+          if (filteredTodos.length === 0) {
+            emptyState.classList.remove("hidden");
+          } else {
+            emptyState.classList.add("hidden");
+          }
+
+          filteredTodos.forEach((todo) => {
+            const todoItem = document.createElement("li");
+            todoItem.classList.add("todo-item");
+            if (todo.completed) todoItem.classList.add("completed");
+
+            const checkboxContainer = document.createElement("label");
+            checkboxContainer.classList.add("checkbox-container");
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.classList.add("todo-checkbox");
+            checkbox.checked = todo.completed;
+            checkbox.addEventListener("change", () => toggleTodo(todo.id));
+
+            const checkmark = document.createElement("span");
+            checkmark.classList.add("checkmark");
+
+            checkboxContainer.appendChild(checkbox);
+            checkboxContainer.appendChild(checkmark);
+
+            const todoText = document.createElement("span");
+            todoText.classList.add("todo-item-text");
+            todoText.textContent = todo.text;
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.classList.add("delete-btn");
+            deleteBtn.innerHTML = '<i class="fas fa-times"></i>';
+            deleteBtn.addEventListener("click", () => deleteTodo(todo.id));
+
+            todoItem.appendChild(checkboxContainer);
+            todoItem.appendChild(todoText);
+            todoItem.appendChild(deleteBtn);
+
+            todosList.appendChild(todoItem);
+          });
+        }
+
+        function clearCompleted() {
+          todos = todos.filter((todo) => !todo.completed);
+          saveTodos();
+          renderTodos();
+        }
+
+        function toggleTodo(id) {
+          todos = todos.map((todo) => {
+            if (todo.id === id) {
+              return { ...todo, completed: !todo.completed };
+            }
+            return todo;
+          });
+          saveTodos();
+          renderTodos();
+        }
+
+        function deleteTodo(id) {
+          todos = todos.filter((todo) => todo.id !== id);
+          saveTodos();
+          renderTodos();
+        }
+
+        function loadTodos() {
+          const storedTodos = localStorage.getItem('catTodos');
+          if (storedTodos) todos = JSON.parse(storedTodos);
+          renderTodos();
+        }
+
+        filters.forEach((filter) => {
+          filter.addEventListener("click", () => {
+            setActiveFilter(filter.getAttribute("data-filter"));
+          });
+        });
+
+        function setActiveFilter(filter) {
+          currentFilter = filter;
+
+          filters.forEach((item) => {
+            if (item.getAttribute("data-filter") === filter) {
+              item.classList.add("active");
+            } else {
+              item.classList.remove("active");
+            }
+          });
+
+          renderTodos();
+        }
+
+        function setDate() {
+          const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+          const today = new Date();
+          dateElement.textContent = today.toLocaleDateString('ru-RU', options);
+        }
+
+        // Добавим несколько примеров задач при первом запуске
+        function addInitialTasks() {
+          if (todos.length === 0) {
+            const initialTasks = [
+              { id: 1, text: "Покормить Барсика", completed: false },
+              { id: 2, text: "Почистить лоток", completed: true },
+              { id: 3, text: "Купить новый корм", completed: false },
+              { id: 4, text: "Записаться к ветеринару на осмотр", completed: false },
+              { id: 5, text: "Поиграть с Барсиком вечером", completed: false }
+            ];
+            
+            todos = initialTasks;
+            saveTodos();
+            renderTodos();
+          }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+          loadTodos();
+          addInitialTasks();
+          updateItemsCount();
+          setDate();
+        });
+    </script>
+</body>
+</html>

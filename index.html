@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная - Сайт про моего кота</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/cat-logo.png" type="image/png">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/cat-logo.png" alt="Логотип кота" width="50">
+                <span>МурчиКот</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Главная</a></li>
+                    <li><a href="about.html">О коте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="habits.html">Привычки</a></li>
+                    <li><a href="todo.html">To-Do</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Добро пожаловать на сайт про моего кота!</h1>
+            <p>Здесь вы узнаете всё о самом пушистом и мурчащем создании</p>
+            <a href="about.html" class="btn">Познакомиться</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <section class="welcome">
+            <div class="cat-main-photo">
+                <img src="images/cat-main.jpg" alt="Мой кот" width="400">
+                <div class="cat-info">
+                    <h2>Это мой кот - <span class="cat-name">Бармалей(Бархат,Бася,Барсик,жопа с хвостиком)</span></h2>
+                    <p>Ему 9 лет, он очень любит спать, есть и мурчать</p>
+                    <div class="cat-stats">
+                        <div class="stat">
+                            <span class="stat-value">9 лет</span>
+                            <span class="stat-label">Возраст</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cat-facts">
+                <h3>Интересные факты о котах:</h3>
+                <ul>
+                    <li>Кошки спят около 16 часов в сутки</li>
+                    <li>Усы помогают кошке определять, пролезет ли она в отверстие</li>
+                </ul>
+            </div>
+
+            <div class="quick-links">
+                <h3>Что вы найдете на этом сайте:</h3>
+                <div class="links-grid">
+                    <a href="about.html" class="link-card">
+                        <div class="link-icon">🐱</div>
+                        <h4>О коте</h4>
+                        <p>Подробная информация о характере и особенностях</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Всплывающая табличка -->
+    <div class="floating-ad" id="floatingAd">
+        <button class="close-btn" onclick="closeAd()">×</button>
+        <img src="images/cat1.jpg" alt="Фото кота">
+        <div class="ad-text">Посмотрите на него!</div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Сайт про моего кота. Все права защищены.</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a> |
+                <a href="about.html">О коте</a> |
+                <a href="gallery.html">Галерея</a> |
+                <a href="habits.html">Привычки</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Функция для закрытия всплывающей таблички
+        function closeAd() {
+            var ad = document.getElementById('floatingAd');
+            ad.style.display = 'none';
+        }
+        
+        // Автоматическое закрытие через 15 секунд
+        setTimeout(function() {
+            var ad = document.getElementById('floatingAd');
+            if (ad && ad.style.display !== 'none') {
+                ad.style.opacity = '0';
+                ad.style.transition = 'opacity 0.5s';
+                setTimeout(function() {
+                    ad.style.display = 'none';
+                }, 500);
+            }
+        }, 15000);
+    </script>
+</body>
+</html>

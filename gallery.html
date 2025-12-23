@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - Сайт про моего кота</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/cat-logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/cat-logo.png" alt="Логотип кота" width="50" 
+                     onerror="this.onerror=null; this.src='https://img.icons8.com/color/96/000000/cat.png'">
+                <span>МурчиКот</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О коте</a></li>
+                    <li><a href="gallery.html" class="active">Галерея</a></li>
+                    <li><a href="habits.html">Привычки</a></li>
+                    <li><a href="todo.html">To-Do</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Фотогалерея Барсика</h1>
+        <p>Лучшие моменты из жизни моего кота. Всего 8 фотографий, которые можно просмотреть в карусели или сетке.</p>
+        
+        <!-- Карусель -->
+        <h2 class="section-title">Карусель фотографий (8 слайдов)</h2>
+        <div class="carousel-container" id="carouselContainer">
+            <div class="counter" id="counter">1 / 8</div>
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Слайды созданы JavaScript -->
+            </div>
+            
+            <button class="carousel-btn prev"><i class="fas fa-chevron-left"></i></button>
+            <button class="carousel-btn next"><i class="fas fa-chevron-right"></i></button>
+            
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- Индикаторы  созданы JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Галерея -->
+        <h2 class="section-title">Все фотографии (нажмите для просмотра в карусели)</h2>
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Миниатюры созданы JavaScript -->
+        </div>
+        
+        <div class="photo-facts">
+            <h3>Как пользоваться галереей:</h3>
+            <ul>
+                <li>В карусели можно просмотреть все 8 фотографий в большом формате</li>
+                <li>Используйте стрелки по бокам для переключения слайдов</li>
+                <li>Нажимайте на точки под каруселью для перехода к конкретному фото</li>
+                <li>Кликните на любую миниатюру внизу - карусель переключится на это фото</li>
+                <li>Карусель автоматически переключается каждые 5 секунд</li>
+                <li>Для паузы наведите курсор на карусель</li>
+            </ul>
+        </div>
+        
+        <div class="gallery-nav">
+            <a href="about.html" class="btn"><i class="fas fa-arrow-left"></i> Назад к "О коте"</a>
+            <a href="habits.html" class="btn">Далее к "Привычкам" <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Сайт про моего кота. Все права защищены (и мяуканья тоже).</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a> |
+                <a href="about.html">О коте</a> |
+                <a href="gallery.html">Галерея</a> |
+                <a href="habits.html">Привычки</a> |
+                <a href="todo.html">To-Do</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        // Данные о фотографиях
+        const photosData = [
+            { title: 'Крепкий сон', desc: 'После плотного обеда всегда нужен отдых' },
+            { title: 'Игра с мышкой', desc: 'Любимая игрушка никогда не надоедает' },
+            { title: 'Наблюдатель', desc: 'Смотрит за птичками и прохожими' },
+            { title: 'В своей крепости', desc: 'Новая коробка - лучший подарок' },
+            { title: 'Тяжелый день', desc: 'Столько спал, что устал' },
+            { title: 'Время обеда', desc: 'Самое важное событие дня' },
+            { title: 'Утренняя зарядка', desc: 'Потягушки после сна' },
+            { title: 'Мурчальная машина', desc: 'Включен режим "терапия"' }
+        ];
+
+        // Функция для проверки существования изображения
+        function checkImageExists(url, callback) {
+            const img = new Image();
+            img.onload = function() { callback(true); };
+            img.onerror = function() { callback(false); };
+            img.src = url;
+        }
+
+        // Создание элементов галереи
+        function createGalleryElements() {
+            const carouselTrack = document.getElementById('carouselTrack');
+            const carouselIndicators = document.getElementById('carouselIndicators');
+            const galleryGrid = document.getElementById('galleryGrid');
+            
+            // Очищание контейнеров
+            carouselTrack.innerHTML = '';
+            carouselIndicators.innerHTML = '';
+            galleryGrid.innerHTML = '';
+            
+            // Создаем 8 слайдов, индикаторов и миниатюр
+            photosData.forEach((photo, index) => {
+                // Номер фото (1-8)
+                const photoNum = index + 1;
+                
+                // Создание слайда для карусели
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.dataset.index = index;
+                
+                const img = document.createElement('img');
+                img.alt = photo.title;
+                img.loading = 'lazy';
+                
+                // Проверка локального файла
+                const localSrc = `images/cat${photoNum}.jpg`;
+                const onlineSrc = `https://picsum.photos/800/500?random=${photoNum}&cat=${photoNum}`;
+                
+                checkImageExists(localSrc, function(exists) {
+                    img.src = exists ? localSrc : onlineSrc;
+                });
+                
+                const caption = document.createElement('div');
+                caption.className = 'carousel-caption';
+                caption.innerHTML = `<h3>${photo.title}</h3><p>${photo.desc}</p>`;
+                
+                slide.appendChild(img);
+                slide.appendChild(caption);
+                carouselTrack.appendChild(slide);
+                
+                // Создание индикатора
+                const indicator = document.createElement('div');
+                indicator.className = `indicator ${index === 0 ? 'active' : ''}`;
+                indicator.dataset.index = index;
+                carouselIndicators.appendChild(indicator);
+                
+                // Создание миниатюры для сетки
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.dataset.index = index;
+                
+                const thumbImg = document.createElement('img');
+                thumbImg.alt = photo.title;
+                thumbImg.loading = 'lazy';
+                
+                const thumbLocalSrc = `images/cat${photoNum}.jpg`;
+                const thumbOnlineSrc = `https://picsum.photos/300/200?random=${photoNum}&cat=${photoNum}`;
+                
+                checkImageExists(thumbLocalSrc, function(exists) {
+                    thumbImg.src = exists ? thumbLocalSrc : thumbOnlineSrc;
+                });
+                
+                const thumbCaption = document.createElement('div');
+                thumbCaption.className = 'gallery-caption';
+                thumbCaption.innerHTML = `
+                    <h3>${photo.title}</h3>
+                    <p>Нажмите, чтобы посмотреть</p>
+                `;
+                
+                galleryItem.appendChild(thumbImg);
+                galleryItem.appendChild(thumbCaption);
+                galleryGrid.appendChild(galleryItem);
+            });
+        }
+
+        // Инициализация карусели
+        function initCarousel() {
+            const track = document.querySelector('.carousel-track');
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.carousel-btn.prev');
+            const nextBtn = document.querySelector('.carousel-btn.next');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            const counter = document.getElementById('counter');
+            
+            if (slides.length === 0) return;
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            let slideWidth = slides[0].offsetWidth;
+            
+            // Устанавливаем позиции слайдов
+            function setupSlides() {
+                slideWidth = slides[0].offsetWidth;
+                slides.forEach((slide, index) => {
+                    slide.style.left = `${slideWidth * index}px`;
+                });
+                updateCarousel();
+            }
+            
+            // Обновление карусели
+            function updateCarousel() {
+                track.style.transform = `translateX(-${slideWidth * currentSlide}px)`;
+                
+                // Обновляем индикаторы
+                indicators.forEach((indicator, index) => {
+                    indicator.classList.toggle('active', index === currentSlide);
+                });
+                
+                // Обновляем счетчик
+                counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+                
+                // Добавляем анимацию
+                slides.forEach(slide => {
+                    slide.style.animation = 'none';
+                    setTimeout(() => {
+                        slide.style.animation = 'fadeIn 0.5s ease-out';
+                    }, 10);
+                });
+            }
+            
+            // Переход к слайду
+            function goToSlide(index) {
+                if (index < 0) index = totalSlides - 1;
+                if (index >= totalSlides) index = 0;
+                
+                currentSlide = index;
+                updateCarousel();
+            }
+            
+            // Следующий слайд
+            function nextSlide() {
+                goToSlide(currentSlide + 1);
+            }
+            
+            // Предыдущий слайд
+            function prevSlide() {
+                goToSlide(currentSlide - 1);
+            }
+            
+            // Настройка событий
+            prevBtn.addEventListener('click', prevSlide);
+            nextBtn.addEventListener('click', nextSlide);
+            
+            // Клик на индикаторы
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', () => {
+                    const index = parseInt(indicator.dataset.index);
+                    goToSlide(index);
+                });
+            });
+            
+            // Клик на миниатюры
+            galleryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const index = parseInt(item.dataset.index);
+                    goToSlide(index);
+                    
+                    // Прокрутка к карусели
+                    document.getElementById('carouselContainer').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                });
+            });
+            
+            // Автопрокрутка
+            let autoPlay = setInterval(nextSlide, 5000);
+            
+            // Пауза при наведении
+            const carouselContainer = document.getElementById('carouselContainer');
+            carouselContainer.addEventListener('mouseenter', () => {
+                clearInterval(autoPlay);
+            });
+            
+            carouselContainer.addEventListener('mouseleave', () => {
+                autoPlay = setInterval(nextSlide, 5000);
+            });
+            
+            // Управление клавиатурой
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            });
+            
+            // Адаптация к изменению размера окна
+            window.addEventListener('resize', () => {
+                setupSlides();
+            });
+            
+            // Инициализация
+            setupSlides();
+            window.addEventListener('load', setupSlides);
+        }
+
+        // Запуск при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            createGalleryElements();
+            setTimeout(initCarousel, 100);
+        });
+    </script>
+</body>
+</html>

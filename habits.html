@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Привычки - Сайт про моего кота</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/cat-logo.png" type="image/png">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="images/cat-logo.png" alt="Логотип кота" width="50">
+                <span>МурчиКот</span>
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="about.html">О коте</a></li>
+                    <li><a href="gallery.html">Галерея</a></li>
+                    <li><a href="habits.html" class="active">Привычки</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1>Привычки и повадки Бармалей</h1>
+        
+        <div class="habits-intro">
+            <p>У каждого кота свои уникальные привычки. Вот самые забавные и милые из них:</p>
+        </div>
+        
+        <div class="habits-container">
+            <div class="habit-card">
+                <div class="habit-icon">🛏️</div>
+                <h3>Сон в необычных местах</h3>
+                <p>Бармалей обожает спать в самых неожиданных местах: в раковине, на клавиатуре ноутбука, в корзине с бельем. Особенно любит коробки любого размера.</p>
+            </div>
+            
+            <div class="habit-card">
+                <div class="habit-icon">🚰</div>
+                <h3>Пить воду из крана</h3>
+                <p>Несмотря на то, что у него всегда есть свежая вода в миске, он предпочитает пить из-под крана. Сидит и ждет, когда кто-то откроет воду.</p>
+            </div>
+            
+            <div class="habit-card">
+                <div class="habit-icon">📦</div>
+                <h3>Исследовать коробки</h3>
+                <p>Любая новая коробка в доме немедленно исследуется. Сначала обнюхивается, потом залезает внутрь, и если подходит по размеру - остается там жить.</p>
+            </div>
+            
+            <div class="habit-card">
+                <div class="habit-icon">🌅</div>
+                <h3>Будить по утрам</h3>
+                <p>Ровно в 6 утра Барсик начинает будить всех. Сначала мягко трогает лапкой, если не помогает - начинает мяукать, а затем прыгает на грудь.</p>
+            </div>
+            
+            <div class="habit-card">
+                <div class="habit-icon">🧶</div>
+                <h3>Играть в "охотника"</h3>
+                <p>Вечерами включается режим охотника. Прячется за углами и нападает на ноги проходящих мимо. Особенно любит нападать из-под кровати.</p>
+            </div>
+            
+            <div class="habit-card">
+                <div class="habit-icon">🍽️</div>
+                <h3>Просить еду</h3>
+                <p>За 30 минут до кормления начинает ходить вокруг миски, смотреть жалобными глазами и тихо мяукать. Если это не помогает - начинает тереться об ноги.</p>
+            </div>
+        </div>
+        
+        <div class="funny-moments">
+            <h2>Самые смешные моменты</h2>
+            <div class="moment">
+                <h3>История №1: Кот и пылесос</h3>
+                <p>Самый страшный враг Бармалея - это пылесос. Стоит его включить и кот уже находится в самой дальней точке квартиры.</p>
+            </div>
+            
+            <div class="moment">
+                <h3>История №2: Битва с собственным хвостом</h3>
+                <p>Иногда Бармалей, видимо, забывает, что хвост - это часть его тела. Начинает гоняться за ним по кругу, кусать и бороться с ним. Это выглядит очень забавно!</p>
+            </div>
+            
+            <div class="moment">
+                <h3>История №3: Кот-телепат</h3>
+                <p>Кажется, Барсик умеет читать мысли. Как только я собираюсь почистить куриное яйцо - он мгновенно появляется на кухне, хотя секунду назад спал в другой комнате.</p>
+            </div>
+        </div>
+        
+        <div class="habit-poll">
+            <h3>А какие привычки у вашего кота?</h3>
+            <form class="poll-form">
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="habits" value="sleep">
+                        Любит спать в странных местах
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="habits" value="water">
+                        Пьет из крана, а не из миски
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="habits" value="box">
+                        Одержим коробками
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="habits" value="hunt">
+                        Охотится на ноги/руки
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="habits" value="wakeup">
+                        Будит по утрам
+                    </label>
+                </div>
+                <button type="button" class="btn" onclick="alert('Спасибо за участие! Мяу!')">Отправить</button>
+            </form>
+        </div>
+        
+        <div class="back-link">
+            <a href="index.html" class="btn">← На главную</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 Сайт про моего кота. Все права защищены (и мяуканья тоже).</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a> |
+                <a href="about.html">О коте</a> |
+                <a href="gallery.html">Галерея</a> |
+                <a href="habits.html">Привычки</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
